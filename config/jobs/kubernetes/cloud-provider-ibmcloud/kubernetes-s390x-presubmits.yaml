@@ -17,6 +17,10 @@ presubmits:
         - runner.sh
         args:
         - ./hack/jenkins/test-integration-dockerized.sh
+        env:
+        # Scheduler integration packages can exceed the default on s390x.
+        - name: KUBE_TIMEOUT
+          value: "-timeout=1200s"
         # docker-in-docker needs privileged mode
         securityContext:
           privileged: true
